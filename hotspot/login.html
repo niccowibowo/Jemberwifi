@@ -1,75 +1,115 @@
-<!doctype html>
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="pragma" content="no-cache" />
-    <meta http-equiv="expires" content="-1" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Internet hotspot - Log in</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captive Portal - Java Digital Nusantara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-
-    <!-- two other colors
-
-<body class="lite">
-<body class="dark">
-
--->
-
-    $(if chap-id)
-    <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
-        <input type="hidden" name="username" />
-        <input type="hidden" name="password" />
-        <input type="hidden" name="dst" value="$(link-orig)" />
-        <input type="hidden" name="popup" value="true" />
-    </form>
-
-    <script src="/md5.js"></script>
-    <script>
-        function doLogin() {
-            document.sendin.username.value = document.login.username.value;
-            document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
-            document.sendin.submit();
-            return false;
-        }
-
-    </script>
-    $(endif)
-    <div class="ie-fixMinHeight">
-        <div class="main">
-            <div class="wrap animated fadeIn">
-                <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
-                    <input type="hidden" name="dst" value="$(link-orig)" />
-                    <input type="hidden" name="popup" value="true" />
-                    <img src="img/Aset_6.png" alt="Logo Hotspot" style="display: block; margin: 0 auto 20px auto; max-width: 180px; height: auto;">
-
-                    <p class="info $(if error)alert$(endif)">
-                        $(if error == "")Please log in to use the internet hotspot service $(if trial == 'yes')<br />Free trial available, <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">click here</a>.$(endif)
-                        $(endif)
-
-                        $(if error)$(error)$(endif)
-                    </p>
-                    <label>
-                        <img class="ico" src="img/user.svg" alt="#" />
-                        <input name="username" type="text" value="$(username)" placeholder="Username" />
-                    </label>
-
-                    <label>
-                        <img class="ico" src="img/password.svg" alt="#" />
-                        <input name="password" type="password" placeholder="Password" />
-                    </label>
-
-                    <input type="submit" value="Connect" />
-
-                </form>
-                <p class="info bt">Powered by MikroTik RouterOS</p>
-
-            </div>
-        </div>
+<header class="topbar">
+  <div class="logo" aria-label="Java Digital Nusantara">
+    <span class="logo-mark"><i></i><i></i><i></i><i></i></span>
+    <span class="logo-text"><b>Java</b>Digital<br>nusantara</span>
+  </div>
+  <div class="topbar-right">
+    <span class="portal-label">CAPTIVE PORTAL</span>
+    <span class="net-status" id="netStatus">Network available</span>
+  </div>
+</header>
+ 
+<main class="main">
+  <!-- Banner slider -->
+  <section class="banner" aria-label="Promo">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="img/Hero 1.png" alt="Promo 1"></div>
+      <div class="slide"><img src="img/Hero 2.png" alt="Promo 2"></div>
+      <div class="slide"><img src="img/Hero 3.png" alt="Promo 3"></div>
     </div>
+    <div class="dots" id="dots"></div>
+  </section>
+ 
+  <!-- Login card -->
+  <section class="card">
+    <h1>Selamat Datang!</h1>
+    <p class="sub">Sign in to access your internet connection.</p>
+ 
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="userpass">Username &amp; Password</button>
+      <button class="tab" role="tab" data-tab="voucher">Voucher Code</button>
+    </div>
+ 
+    <div class="alert" id="alert" role="alert" hidden></div>
+ 
+    <form id="loginForm" novalidate>
+      <div id="paneUserpass">
+        <label for="username">Username</label>
+        <div class="field" id="fUser">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <input id="username" type="text" placeholder="Enter your username" autocomplete="username">
+        </div>
+ 
+        <label for="password">Password</label>
+        <div class="field" id="fPass">
+          <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+          <button type="button" class="eye" id="togglePass" aria-label="Tampilkan password">
+            <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+ 
+        <div class="row">
+          <label class="check"><input type="checkbox" id="remember"><span></span>Remember me</label>
+          <a href="#" id="forgot">Forgot password?</a>
+        </div>
+      </div>
+ 
+      <div id="paneVoucher" hidden>
+        <label for="voucher">Voucher Code</label>
+        <div class="field" id="fVoucher">
+          <svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg>
+          <input id="voucher" type="text" placeholder="Masukkan kode voucher" autocomplete="off" style="text-transform:uppercase">
+        </div>
+      </div>
+ 
+      <button type="submit" class="btn" id="submitBtn">
+        <span class="btn-label">Connect to Internet</span>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+ 
+    <p class="secure"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Secure network sign-in</p>
+  </section>
+ 
+  <p class="support">Can't sign in? <a href="#" id="support">Get support ↗</a></p>
+ 
+  <div class="steps" aria-live="polite">
+    <div class="bars"><i></i><i></i><i></i><i></i></div>
+    <div class="steps-label"><span id="stepText">STEP 01 / 04</span><span id="stepState">WAITING</span></div>
+  </div>
+</main>
+ 
+<footer class="footer">Powered by MikroTik Hotspot</footer>
+ 
+<!-- Halaman sukses -->
+<div class="overlay" id="success" hidden>
+  <div class="success-box">
+    <div class="check-big"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h2>Terhubung!</h2>
+    <p id="successMsg">Anda sudah online.</p>
+    <dl>
+      <dt>Pengguna</dt><dd id="sUser">-</dd>
+      <dt>Sisa waktu</dt><dd id="sTime">-</dd>
+    </dl>
+    <button class="btn" id="logoutBtn">Disconnect</button>
+  </div>
+</div>
+ 
+<script src="js/script.js"></script>
 </body>
-
 </html>
+ 

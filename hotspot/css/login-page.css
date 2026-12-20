@@ -1,0 +1,15 @@
+/* =========================================================
+   LOGIN PAGE — layout halaman standalone.
+   Komponen .c-login mengisi penuh viewport.
+   ========================================================= */
+body.login-page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.slot--login-full {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+}
